@@ -220,19 +220,20 @@ This represents approximately an **11.7× improvement** over the original implem
 
 ### TensorC vs OpenBLAS
 
-TensorC was also benchmarked against OpenBLAS, a highly optimized implementation of the BLAS numerical computing standard.
+TensorC was benchmarked against OpenBLAS, a highly optimized implementation of the BLAS numerical computing standard. Both implementations were measured using the same benchmark program and input sizes, with numerical correctness verified after each test.
 
-For a 1024 × 1024 matrix:
+For a 1024 × 1024 matrix multiplication, the final controlled benchmark produced approximately:
 
-| Implementation |        Time |   Performance |
-| -------------- | ----------: | ------------: |
-| TensorC        | 3349.333 ms |  0.641 GFLOPS |
-| OpenBLAS       |   30.820 ms | 69.679 GFLOPS |
+| Implementation | Time | Performance |
+| -------------- | ---: | ----------: |
+| TensorC | 447 ms | 4.8 GFLOPS |
+| OpenBLAS | 33.6 ms | 64.0 GFLOPS |
 
-TensorC achieved approximately **0.92% of OpenBLAS's GEMM throughput** in this benchmark.
+TensorC achieved approximately **7.5% of the measured OpenBLAS throughput** in the controlled benchmark.
 
-OpenBLAS is significantly faster for standalone matrix multiplication because it is a mature numerical library with highly optimized CPU-specific kernels.
-The comparison provides a quantitative performance baseline for TensorC and helps identify where further compiler and kernel optimization is required.
+Two independent benchmark runs produced TensorC results of 4.859 and 4.737 GFLOPS, while OpenBLAS achieved 63.165 and 64.839 GFLOPS. All correctness checks passed.
+
+OpenBLAS remains significantly faster because it is a mature numerical library with highly optimized CPU-specific kernels. The comparison provides a realistic performance baseline and identifies further kernel optimization as an important future direction for TensorC.
 
 ---
 

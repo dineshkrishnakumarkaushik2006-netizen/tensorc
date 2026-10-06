@@ -80,20 +80,27 @@ Performance improvements are therefore accompanied by verification that the nume
 
 ## TensorC vs OpenBLAS
 
-TensorC was compared against OpenBLAS using the same general matrix multiplication workload.
+TensorC was benchmarked against OpenBLAS using the same benchmark program and input sizes. Each result was verified for numerical correctness.
 
-The benchmark results were:
+The final controlled benchmark produced the following result for a 1024 × 1024 matrix:
 
-| Matrix      | TensorC Time | TensorC GFLOPS | OpenBLAS Time | OpenBLAS GFLOPS | Relative Performance |
-| ----------- | -----------: | -------------: | ------------: | --------------: | -------------------: |
-| 128 × 128   |    17.139 ms |          0.245 |      0.144 ms |          29.127 |                0.84% |
-| 256 × 256   |    53.252 ms |          0.630 |      0.460 ms |          72.884 |                0.86% |
-| 512 × 512   |   435.556 ms |          0.616 |      3.945 ms |          68.053 |                0.91% |
-| 1024 × 1024 |  3349.333 ms |          0.641 |     30.820 ms |          69.679 |                0.92% |
+| Implementation | Time | Performance |
+| -------------- | ---: | ----------: |
+| TensorC | ~447 ms | ~4.8 GFLOPS |
+| OpenBLAS | ~33.6 ms | ~64.0 GFLOPS |
 
-The relative-performance value represents:
+TensorC therefore achieved approximately **7.5% of the measured OpenBLAS throughput**.
 
-TensorC GFLOPS / OpenBLAS GFLOPS × 100
+Two independent runs were performed to check measurement stability:
+
+| Run | TensorC | OpenBLAS | Verification |
+| --- | ---: | ---: | --- |
+| 1 | 4.859 GFLOPS | 63.165 GFLOPS | PASS |
+| 2 | 4.737 GFLOPS | 64.839 GFLOPS | PASS |
+
+The results were sufficiently close between runs to provide a useful controlled measurement. The remaining performance gap is expected because OpenBLAS is a mature numerical library containing highly optimized CPU-specific matrix multiplication kernels, whereas TensorC currently uses a custom AVX2 implementation.
+
+This benchmark establishes a reproducible baseline for future TensorC kernel and compiler optimization work.
 ---
 
 ## Interpreting the OpenBLAS Comparison
