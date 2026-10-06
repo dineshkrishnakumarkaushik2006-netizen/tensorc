@@ -1,3 +1,0 @@
-/home/dinesh-krishn-kumar-kaushik/projects/tensorc/build/CMakeFiles/tensorc.dir
-/home/dinesh-krishn-kumar-kaushik/projects/tensorc/build/CMakeFiles/edit_cache.dir
-/home/dinesh-krishn-kumar-kaushik/projects/tensorc/build/CMakeFiles/rebuild_cache.dir
